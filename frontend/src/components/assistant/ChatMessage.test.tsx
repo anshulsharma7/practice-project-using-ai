@@ -218,3 +218,18 @@ describe("ChatMessage de-duplication", () => {
     expect(screen.getAllByText("Checked ticket #7 live")).toHaveLength(1);
   });
 });
+
+describe("MessageMarkdown italics", () => {
+  it("renders *italic* without stray asterisks", () => {
+    renderInRouter(
+      <ChatMessage
+        entry={{
+          id: "12",
+          role: "assistant",
+          content: 'Latest: *"Finance is reviewing."*',
+        }}
+      />,
+    );
+    expect(screen.getByText('"Finance is reviewing."').tagName).toBe("EM");
+  });
+});

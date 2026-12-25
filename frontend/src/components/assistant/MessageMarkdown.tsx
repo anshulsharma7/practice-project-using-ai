@@ -7,7 +7,7 @@ import { Link as RouterLink } from "react-router-dom";
 import { documentTitle } from "../../utils/assistantLabels";
 import { parseBlocks } from "../../utils/markdownBlocks";
 
-const INLINE = /(\*\*[^*]+\*\*|\[[\w.-]+\.md\]|#\d+\b)/g;
+const INLINE = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\[[\w.-]+\.md\]|#\d+\b)/g;
 
 /** Bold, knowledge-base citations ([file.md]) and ticket links (#123). */
 function renderInline(
@@ -18,6 +18,9 @@ function renderInline(
   return text.split(INLINE).map((part, index) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return <strong key={index}>{part.slice(2, -2)}</strong>;
+    }
+    if (/^\*[^*\s][^*]*\*$/.test(part)) {
+      return <em key={index}>{part.slice(1, -1)}</em>;
     }
     if (/^\[[\w.-]+\.md\]$/.test(part)) {
       const source = part.slice(1, -1);

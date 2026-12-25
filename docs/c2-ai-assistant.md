@@ -102,7 +102,7 @@ frontend/src/components/assistant/             ChatMessage (evidence rail), Comp
                                                Provenance, SessionSidebar, StatusPill, TicketCard
 frontend/src/utils/assistantLabels.ts          plain-language labels for docs, tools, errors
 scripts/ingest_kb.py · seed_assistant_demo.py · run_assistant_eval.py
-backend/tests/assistant/   76 tests (scenarios, RAG, authz, MCP over HTTP, API, resilience)
+backend/tests/assistant/   77 tests (scenarios, RAG, authz, MCP over HTTP, API, resilience)
 ```
 
 ## 4. Requirement-by-requirement
@@ -187,7 +187,7 @@ Style: **friendly and colourful** (Intercom-like), applied to the whole app. Pri
 - No secrets in the repo: `GEMINI_API_KEY` and `MCP_AUTH_SECRET` come from `backend/.env` (gitignored). Only the synthetic knowledge pack and synthetic tickets are ever sent to the LLM.
 
 ## 7. Testing & evaluation
-`cd backend && uv run pytest` → 180 tests (104 existing + 76 new); `ruff`, `black --check`, `mypy --strict` clean. Frontend: `npm test` (43), `npm run lint`, `npm run build`.
+`cd backend && uv run pytest` → 181 tests (104 existing + 77 new); `ruff`, `black --check`, `mypy --strict` clean. Frontend: `npm test` (57), `npm run lint`, `npm run build`.
 
 | File | Covers |
 |---|---|

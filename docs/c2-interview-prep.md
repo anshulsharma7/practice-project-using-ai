@@ -69,7 +69,7 @@ Grounding (passages only, citations), relevance threshold, explicit `NOT_IN_KB` 
 ## Numbers to remember
 - 9 documents ingested → 19 chunks (500 chars max), top-k 4.
 - 6 MCP tools (3 read, 3 write).
-- 180 backend tests (76 new), 43 frontend tests.
+- 181 backend tests (77 new), 57 frontend tests.
 - Memory: last 8 messages verbatim, summarize after 12, 3 prior sessions.
 
 ## UI / UX decisions
