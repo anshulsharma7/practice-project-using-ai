@@ -1,5 +1,10 @@
+import { AssistantProvider } from "./assistant/AssistantProvider";
 import { AppRouter } from "./router";
 
 export function App() {
-  return <AppRouter />;
+  return (
+    <AssistantProvider>
+      <AppRouter />
+    </AssistantProvider>
+  );
 }

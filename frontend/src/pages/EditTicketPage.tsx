@@ -60,7 +60,7 @@ export function EditTicketPage() {
   return (
     <>
       <PageHeader
-        title="Edit Ticket"
+        title="Edit ticket"
         subtitle={`#${ticket.id} · Status is changed on the detail page`}
       />
       <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
@@ -72,7 +72,7 @@ export function EditTicketPage() {
             priority: ticket.priority,
             assigned_to: ticket.assigned_to,
           }}
-          submitLabel="Save Changes"
+          submitLabel="Save changes"
           onSubmit={handleSubmit}
           onCancel={() => navigate(`/tickets/${ticketId}`)}
           apiError={apiError}

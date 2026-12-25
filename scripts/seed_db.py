@@ -148,7 +148,13 @@ def seed_tickets(session: Session, *, force: bool = False) -> int:
     if force:
         clear_tickets(session)
 
-    users = list(session.scalars(select(User).order_by(User.id.asc())).all())
+    # Requester (customer) demo users only own curated tickets created by
+    # scripts/seed_assistant_demo.py, so their ticket history stays readable.
+    users = list(
+        session.scalars(
+            select(User).where(User.role != "requester").order_by(User.id.asc())
+        ).all()
+    )
     if not users:
         return 0
 

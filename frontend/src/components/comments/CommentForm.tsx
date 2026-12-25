@@ -52,7 +52,7 @@ export function CommentForm({
         />
         <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
           <Button type="submit" variant="contained" disabled={isSubmitting}>
-            {isSubmitting ? "Adding…" : "Add Comment"}
+            {isSubmitting ? "Adding…" : "Add comment"}
           </Button>
         </Box>
       </Stack>

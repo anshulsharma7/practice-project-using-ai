@@ -104,3 +104,79 @@ export interface TicketStats {
   created_by_month: MonthCount[];
   status_by_month: MonthStatusCount[];
 }
+
+/** AI support assistant (C2). */
+export interface AssistantSource {
+  source: string;
+  section: string;
+  score: number | null;
+}
+
+export interface AssistantToolCall {
+  name: string;
+  arguments: Record<string, unknown>;
+  ok: boolean;
+  error_code: string | null;
+}
+
+export interface AssistantTicketCard {
+  id: number;
+  title: string;
+  status: TicketStatus;
+  priority: Priority;
+  updated_at: string | null;
+}
+
+export interface AssistantPendingAction {
+  tool: string;
+  summary: string;
+}
+
+export interface AssistantChatResponse {
+  session_id: string;
+  reply: string;
+  route: string;
+  sources: AssistantSource[];
+  tool_calls: AssistantToolCall[];
+  pending_action: AssistantPendingAction | null;
+  degraded: boolean;
+  tickets: AssistantTicketCard[];
+}
+
+export interface AssistantMessageDetails {
+  sources: AssistantSource[];
+  tool_calls: AssistantToolCall[];
+  tickets: AssistantTicketCard[];
+  degraded: boolean;
+}
+
+export interface AssistantMessage {
+  id: number;
+  role: "user" | "assistant";
+  content: string;
+  route: string | null;
+  ticket_ids: number[];
+  created_at: string;
+  details: AssistantMessageDetails | null;
+}
+
+export interface AssistantSession {
+  id: string;
+  title: string;
+  summary: string;
+  created_at: string;
+  updated_at: string;
+  pending_action: AssistantPendingAction | null;
+}
+
+export interface AssistantSessionDetail extends AssistantSession {
+  messages: AssistantMessage[];
+}
+
+export interface AssistantHealth {
+  llm_configured: boolean;
+  llm_model: string;
+  embedding_model: string | null;
+  knowledge_base_chunks: number | null;
+  mcp_reachable: boolean;
+}

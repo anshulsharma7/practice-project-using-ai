@@ -186,14 +186,14 @@ export function TicketListPage() {
               onClick={() => exportMutation.mutate(exportParams)}
               disabled={exportMutation.isPending}
             >
-              {exportMutation.isPending ? "Exporting…" : "Export My Tickets"}
+              {exportMutation.isPending ? "Exporting…" : "Export my tickets"}
             </Button>
             <Button
               variant="contained"
               startIcon={<AddIcon />}
               onClick={() => navigate("/tickets/new")}
             >
-              Create Ticket
+              Create ticket
             </Button>
           </>
         }

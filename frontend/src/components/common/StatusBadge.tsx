@@ -1,4 +1,4 @@
-import Chip from "@mui/material/Chip";
+import Box from "@mui/material/Box";
 
 import type { TicketStatus } from "../../types";
 import { STATUS_STYLE } from "../../utils/statusStyles";
@@ -8,26 +8,34 @@ interface StatusBadgeProps {
   size?: "small" | "medium";
 }
 
+/** Soft status pill: tinted background, coloured dot and label. */
 export function StatusBadge({ status, size = "small" }: StatusBadgeProps) {
   const style = STATUS_STYLE[status];
-
   return (
-    <Chip
-      label={status}
-      size={size}
-      variant="filled"
+    <Box
+      component="span"
       aria-label={`Status: ${status}`}
       sx={{
-        color: style.text,
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 0.75,
+        px: size === "small" ? 1 : 1.25,
+        py: size === "small" ? 0.25 : 0.5,
+        borderRadius: 999,
+        fontSize: size === "small" ? "0.75rem" : "0.8125rem",
         fontWeight: 600,
-        backgroundImage: style.gradient,
-        backgroundColor: style.accent,
-        border: "none",
-        boxShadow: "0 1px 2px rgba(0, 0, 0, 0.12)",
-        "& .MuiChip-label": {
-          color: style.text,
-        },
+        lineHeight: 1.6,
+        whiteSpace: "nowrap",
+        color: style.accent,
+        bgcolor: style.tint,
       }}
-    />
+    >
+      <Box
+        component="span"
+        aria-hidden
+        sx={{ width: 6, height: 6, borderRadius: "50%", bgcolor: style.accent }}
+      />
+      {status}
+    </Box>
   );
 }

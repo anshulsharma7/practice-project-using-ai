@@ -34,7 +34,7 @@ export function CreateTicketPage() {
 
   return (
     <>
-      <PageHeader title="Create Ticket" subtitle="New tickets start in Open status" />
+      <PageHeader title="Create ticket" subtitle="New tickets start in Open status" />
 
       {usersQuery.isError ? (
         <ErrorAlert
@@ -49,7 +49,7 @@ export function CreateTicketPage() {
         <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
           <TicketForm
             users={usersQuery.data ?? []}
-            submitLabel="Create Ticket"
+            submitLabel="Create ticket"
             onSubmit={handleSubmit}
             onCancel={() => navigate("/tickets")}
             apiError={apiError}

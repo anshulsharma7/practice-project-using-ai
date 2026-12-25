@@ -52,6 +52,46 @@ Fictional support policies, FAQs, and guides for **Retrieval-Augmented Generatio
 
 Use these documents for **static** policy and how-to answers. Keep **live** tickets, comments, users, and statuses in the application database and retrieve them through authorized APIs or MCP tools—not by embedding the live database into a vector store. All content is synthetic; do not send client or company confidential data to public LLM APIs.
 
+## C2 AI support assistant
+
+An AI chat assistant (`/assistant` page, `/api/v1/assistant/*`) that answers
+policy questions with **RAG**, reads and changes live tickets through an
+**MCP server** with server-side authorization, asks for confirmation before
+any change, remembers conversations and is orchestrated with **LangGraph**.
+
+| Doc | |
+|-----|---|
+| Design, decisions, limitations | [docs/c2-ai-assistant.md](./docs/c2-ai-assistant.md) |
+| Demo script (12 scenarios) | [docs/c2-demo-script.md](./docs/c2-demo-script.md) |
+| Review / viva prep | [docs/c2-interview-prep.md](./docs/c2-interview-prep.md) |
+
+```bash
+cd backend
+cp .env.example .env        # set GEMINI_API_KEY (free: https://aistudio.google.com/apikey) + MCP_AUTH_SECRET
+uv sync --group dev
+uv run alembic upgrade head
+uv run python ../scripts/seed_db.py
+uv run python ../scripts/check_gemini.py                   # verify key + model
+uv run python ../scripts/seed_assistant_demo.py --memory   # demo customers + tickets
+uv run python ../scripts/ingest_kb.py                      # embed the knowledge pack (incremental)
+
+uv run python -m app.mcp_server                            # terminal 1: MCP tools on :8001
+uv run uvicorn app.main:app --reload                       # terminal 2: API on :8000
+cd ../frontend && npm install && npm run dev               # terminal 3: http://localhost:5173/assistant
+```
+
+Before a demo, `uv run python ../scripts/seed_assistant_demo.py --reset` restores
+the demo tickets and re-creates the "yesterday" conversation.
+
+Behind an HTTPS-inspecting corporate proxy, set
+`SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt` before starting the backend
+(`scripts/run_dev.sh` does this automatically), otherwise Gemini calls fail with
+`CERTIFICATE_VERIFY_FAILED` and the assistant falls back to degraded mode.
+
+Without a Gemini key the assistant runs in a clearly labelled degraded mode;
+`EMBEDDING_PROVIDER=hash` gives fully offline retrieval. Live evaluation of
+all scenarios: `uv run python ../scripts/run_assistant_eval.py`.
+
 ## Quick start
 
 ```bash
@@ -132,6 +172,12 @@ npm run build         # production build
 | `APP_ENV` | `development` \| `production` \| `test` | `development` |
 | `LOG_LEVEL` | Logging level | `INFO` |
 | `API_V1_PREFIX` | API mount prefix | `/api/v1` |
+| `GEMINI_API_KEY` | Gemini key for the assistant (never commit) | – |
+| `GEMINI_MODEL` | Chat model | `gemini-3.5-flash-lite` |
+| `EMBEDDING_PROVIDER` | `gemini` \| `local` \| `hash` | `gemini` |
+| `MCP_SERVER_URL` | Assistant → MCP server | `http://127.0.0.1:8001/mcp` |
+| `MCP_AUTH_SECRET` | Signs assistant→MCP identity tokens | long random string |
+| `ASSISTANT_MEMORY_DATABASE_URL` | Conversation memory DB | `sqlite:///./data/assistant_memory.db` |
 
 ### Frontend (`frontend/.env`)
 

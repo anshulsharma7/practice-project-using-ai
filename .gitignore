@@ -143,6 +143,7 @@ artifacts/prompt-history/*.zip
 
 # Local database data (use migrations + seed instead)
 backend/data/*.db
+backend/data/chroma/
 
 # Local toolchain installs
 .tools/
